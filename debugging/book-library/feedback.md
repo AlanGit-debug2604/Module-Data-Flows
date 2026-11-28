@@ -16,9 +16,19 @@ helps prevent naming conflicts, and enables the use of modern JavaScript feature
 Note: With `type="module"`, `defer` is automatically enforced.
 
 ### Input validation
-We can (and should) enforce a baseline level of input validation directly in HTML. 
+We could (and should) enforce a baseline level of input validation directly in HTML. 
 Attributes like `required`, `type`, `pattern`, `min`, `max`, etc. help catch invalid 
 input early and improve user experience with minimal effort.
+
+### Input Validation: Why doesn't the browser enforce the constraints I specified?
+Does the browser enforce constraints such as `required` and `min="1"`?
+If it doesn't, how could you make it enforce the constraints?
+
+Note: The alert dialog box is triggered by the script; it is not the browser's default behaviour when enforcing constraints specified on input elements.
+
+### Checkbox not showing
+If the checkbox is not showing, it is likely due to an issue related to Bootstrap 4.4.1.
+To resolve this issue, you could use AI to find a way to fix it. Mentioning "Bootstrap 4.4.1" might help.
 
 ---
 ## `script.js`
@@ -32,6 +42,8 @@ Are there any more unnecessary code that should also be removed?
 
 ### Is the data stored in the proper data type?
 Should "page count" be consistently represented as a string or a number in the app?
+
+Suggestion: Use AI to research "Why representing the same kind of data in different data types is not a good practice?"
 
 ### Meaningful variable names
 ```javascript
@@ -57,6 +69,9 @@ Questions to consider:
   - Should `title` and `author` be allowed to contain leading or trailing space characters?
   - What type of value should we use to store the page count?
   - What kinds of input values (if any) should be rejected?
+
+Note: A better and safer approach to deal with user input is to first store the preprocessed input in variables,
+then use those cleaned values consistently throughout the rest of the code.
 
 ### Efficient approach to remove rows in `<table>`
 In `render()`, instead of deleting table rows one by one, we could delete all rows in one operation by clearing their container.
