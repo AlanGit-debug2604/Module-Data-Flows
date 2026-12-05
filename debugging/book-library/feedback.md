@@ -15,16 +15,24 @@ helps prevent naming conflicts, and enables the use of modern JavaScript feature
 
 Note: With `type="module"`, `defer` is automatically enforced.
 
-### Input validation
-We could (and should) enforce a baseline level of input validation directly in HTML. 
-Attributes like `required`, `type`, `pattern`, `min`, `max`, etc. help catch invalid 
-input early and improve user experience with minimal effort.
+### Input Validation
 
-### Input Validation: Why doesn't the browser enforce the constraints I specified?
-Does the browser enforce constraints such as `required` and `min="1"`?
-If it doesn't, how could you make it enforce the constraints?
+1. **Input constraints:** What constraints can we specify on HTML input elements? For example, how could we restrict an input to an integer between 1 and 40,000 (inclusive)?
+2. **HTML vs. JavaScript validation:** Why is it good practice to specify constraints on input elements in addition to validating user input with JavaScript?
+3. **Browser validation:** The input elements have the `required` attribute. Why doesn't the browser enforce this constraint automatically in our current implementation?
+   **Note:** The alert dialog is triggered by our JavaScript code. It is not the browser's default behaviour when enforcing constraints specified on input elements.
+4. **Preventing form submission:** If we use a form, how can we use JavaScript to prevent the browser from submitting it?
+5. **Form requirement:** Must input elements be enclosed within a `<form>` element for the browser to automatically enforce their validation constraints?
 
-Note: The alert dialog box is triggered by the script; it is not the browser's default behaviour when enforcing constraints specified on input elements.
+**Suggestion:**
+> Use [MDN Web Docs](https://developer.mozilla.org/) or AI to explore these topics:
+> - HTML form validation
+> - HTML input attributes and constraint validation
+> - The Constraint Validation API
+> - JavaScript's `checkValidity()` and `reportValidity()` methods
+> - The `submit` event and `preventDefault()` method
+
+---
 
 ### Checkbox not showing
 If the checkbox is not showing, it is likely due to an issue related to Bootstrap 4.4.1.
