@@ -93,5 +93,13 @@ function displayTeachersWithPets(people) {
   });
 }
 
+console.log("Task 1");
+console.log("");
+console.log("```");
 displayGryffindorMembers(hogwarts);
+console.log("```");
+console.log("");
+console.log("Task 2");
+console.log("```");
 displayTeachersWithPets(hogwarts);
+console.log("```");
