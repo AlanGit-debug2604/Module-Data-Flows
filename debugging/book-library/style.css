@@ -70,6 +70,20 @@ body {
   padding: 0.55rem 0.7rem;
 }
 
+.form-field input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.form-feedback {
+  margin: 0.75rem 0 0;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+.form-feedback:empty {
+  display: none;
+}
+
 .read-field {
   display: flex;
   align-items: center;
