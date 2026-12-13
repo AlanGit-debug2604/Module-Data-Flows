@@ -7,6 +7,18 @@ let order = [
   { itemName: "Hash Brown", quantity: 4, unitPricePence: 40 },
 ];
 
+function formatPence(pence) {
+  return (pence / 100).toFixed(2);
+}
+
+function formatReceiptLine(quantity, itemName, itemTotalPence) {
+  const quantityColumn = String(quantity).padEnd(8);
+  const itemColumn = itemName.padEnd(20);
+  const totalColumn = formatPence(itemTotalPence);
+
+  return `${quantityColumn}${itemColumn}${totalColumn}`;
+}
+
 function printReceipt(items) {
   let totalPence = 0;
 
@@ -17,15 +29,11 @@ function printReceipt(items) {
     const itemTotalPence = quantity * unitPricePence;
 
     totalPence += itemTotalPence;
-    console.log(
-      `${String(quantity).padEnd(8)}${itemName.padEnd(20)}${(
-        itemTotalPence / 100
-      ).toFixed(2)}`
-    );
+    console.log(formatReceiptLine(quantity, itemName, itemTotalPence));
   });
 
   console.log("");
-  console.log(`Total: ${(totalPence / 100).toFixed(2)}`);
+  console.log(`Total: ${formatPence(totalPence)}`);
 }
 
 printReceipt(order);
