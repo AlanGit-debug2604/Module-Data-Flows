@@ -9,9 +9,7 @@ let order = [
 
 function printReceipt(items) {
   let totalPence = 0;
-  const separator = "```";
 
-  console.log(separator);
   console.log("QTY     ITEM                TOTAL");
 
   items.forEach((item) => {
@@ -28,7 +26,6 @@ function printReceipt(items) {
 
   console.log("");
   console.log(`Total: ${(totalPence / 100).toFixed(2)}`);
-  console.log(separator);
 }
 
 printReceipt(order);
