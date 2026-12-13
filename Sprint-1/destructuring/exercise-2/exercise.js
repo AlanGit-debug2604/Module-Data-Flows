@@ -73,9 +73,7 @@ let hogwarts = [
 
 // Task 1
 function displayGryffindorMembers(people) {
-  people.forEach((person) => {
-    const { firstName, lastName, house } = person;
-
+  people.forEach(({ firstName, lastName, house }) => {
     if (house === "Gryffindor") {
       console.log(`${firstName} ${lastName}`);
     }
@@ -84,9 +82,7 @@ function displayGryffindorMembers(people) {
 
 // Task 2
 function displayTeachersWithPets(people) {
-  people.forEach((person) => {
-    const { firstName, lastName, pet, occupation } = person;
-
+  people.forEach(({ firstName, lastName, pet, occupation }) => {
     if (occupation === "Teacher" && pet !== null) {
       console.log(`${firstName} ${lastName}`);
     }
