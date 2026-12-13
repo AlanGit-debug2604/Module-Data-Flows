@@ -209,3 +209,43 @@ td {
   white-space: nowrap;
   clip-path: inset(50%);
 }
+
+@media (min-width: 760px) {
+  .page-shell {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  h1 {
+    font-size: 2.75rem;
+  }
+
+  .library-section {
+    margin-top: 1.75rem;
+    padding: 1.5rem;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 1.25rem;
+  }
+
+  .read-field {
+    grid-column: 1 / -1;
+  }
+
+  .button-primary {
+    width: auto;
+    min-width: 11rem;
+  }
+
+  table {
+    min-width: 0;
+  }
+}
