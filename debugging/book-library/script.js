@@ -16,6 +16,7 @@ const authorInput = document.getElementById("author");
 const pagesInput = document.getElementById("pages");
 const readInput = document.getElementById("check");
 const bookList = document.getElementById("book-list");
+const formFeedback = document.getElementById("form-feedback");
 
 bookForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -25,12 +26,24 @@ bookForm.addEventListener("submit", (event) => {
   const pages = Number(pagesInput.value);
 
   if (!title || !author || !Number.isInteger(pages) || pages < 1) {
+    titleInput.toggleAttribute("aria-invalid", !title);
+    authorInput.toggleAttribute("aria-invalid", !author);
+    pagesInput.toggleAttribute(
+      "aria-invalid",
+      !Number.isInteger(pages) || pages < 1
+    );
+    formFeedback.textContent =
+      "Please enter a title, author, and valid number of pages.";
     window.alert("Please enter a title, author, and valid number of pages.");
     return;
   }
 
+  [titleInput, authorInput, pagesInput].forEach((input) =>
+    input.removeAttribute("aria-invalid")
+  );
   myLibrary.push(new Book(title, author, pages, readInput.checked));
   bookForm.reset();
+  formFeedback.textContent = `${title} added to your library.`;
   render();
 });
 
@@ -52,6 +65,10 @@ function render() {
     readButton.className = "button button-secondary";
     readButton.type = "button";
     readButton.textContent = book.read ? "Mark unread" : "Mark read";
+    readButton.setAttribute(
+      "aria-label",
+      `${book.read ? "Mark unread" : "Mark read"}: ${book.title}`
+    );
     readButton.addEventListener("click", () => {
       book.read = !book.read;
       render();
