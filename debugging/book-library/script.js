@@ -16,6 +16,7 @@ const authorInput = document.getElementById("author");
 const pagesInput = document.getElementById("pages");
 const readInput = document.getElementById("check");
 const bookList = document.getElementById("book-list");
+const formError = document.getElementById("form-error");
 const formFeedback = document.getElementById("form-feedback");
 
 bookForm.addEventListener("submit", (event) => {
@@ -32,9 +33,9 @@ bookForm.addEventListener("submit", (event) => {
       "aria-invalid",
       !Number.isInteger(pages) || pages < 1
     );
-    formFeedback.textContent =
+    formError.textContent =
       "Please enter a title, author, and valid number of pages.";
-    window.alert("Please enter a title, author, and valid number of pages.");
+    formFeedback.textContent = "";
     return;
   }
 
@@ -43,6 +44,7 @@ bookForm.addEventListener("submit", (event) => {
   );
   myLibrary.push(new Book(title, author, pages, readInput.checked));
   bookForm.reset();
+  formError.textContent = "";
   formFeedback.textContent = `${title} added to your library.`;
   render();
 });
@@ -82,8 +84,11 @@ function render() {
     deleteButton.textContent = "Delete";
     deleteButton.setAttribute("aria-label", `Delete ${book.title}`);
     deleteButton.addEventListener("click", () => {
+      const deletedTitle = book.title;
       myLibrary.splice(index, 1);
       render();
+      formError.textContent = "";
+      formFeedback.textContent = `You've deleted title: ${deletedTitle}`;
     });
     actionsCell.append(deleteButton);
   });
